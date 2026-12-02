@@ -2,90 +2,12 @@
  "interval": "30m",
  "period": "1mo",
  "universe": "all_us",
- "run_id": "46632164359",
+ "run_id": "46934100761",
  "chunk_index": 2,
  "chunks": 4,
- "generated_at": "2026-12-01T11:04:56Z",
- "scanned": 1697,
- "missing": 32,
- "elapsed_seconds": 256.0,
- "findings": [
-  {
-   "symbol": "AIIO",
-   "price": 9.3,
-   "change_pct": 6.77,
-   "signal": true,
-   "score": 2.2,
-   "note": "ממתינה לבדיקת תמיכה",
-   "error": "",
-   "details": {
-    "category": "waiting",
-    "quality": "strong",
-    "gap_up": true,
-    "zone_low": 7.3531,
-    "zone_high": 7.6936,
-    "zone_break_bar": 67,
-    "breakout_bar": 232,
-    "breakout_date": "2026-11-30",
-    "breakout_price": 7.81,
-    "breakout_volume": 3924.0,
-    "prev_candle_volume": 895.0,
-    "vol_avg120": 7176.89,
-    "vol_ratio120": 0.547,
-    "vol_window_start": 112,
-    "swing_high_bar": 234,
-    "swing_high_price": 9.73,
-    "swing_low_bar": 237,
-    "swing_low_price": 8.43,
-    "low_candle_volume": 11790.0,
-    "up_steps": [
-     3924.0,
-     29532.0,
-     64933.0
-    ],
-    "down_steps": [],
-    "up_steps_ok": true,
-    "down_steps_ok": false,
-    "trigger_vol_plus": false,
-    "trigger_hammer": false,
-    "retest_start_bar": 234,
-    "retest_end_bar": 237,
-    "interval": "30m",
-    "correlation": [
-     {
-      "segment": "breakout",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "up",
-      "reading": "bullish",
-      "line": "ווליום פריצה 3,924 מעל הנר הקודם 895"
-     },
-     {
-      "segment": "rise",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "up",
-      "reading": "bullish",
-      "line": "צ'אנק עליה: ווליום קונים עולה נר אחרי נר"
-     },
-     {
-      "segment": "breakout",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "none",
-      "reading": "neutral",
-      "line": "הפריצה היתה בגאפ למעלה - רוב הגאפים נסגרים מתישהו (דגל אזהרה)"
-     },
-     {
-      "segment": "retest",
-      "price_dir": "down",
-      "side": "sellers",
-      "vol_trend": "none",
-      "reading": "neutral",
-      "line": "הירידה עוד לא הגיעה לאזור - ממתין לבדיקת תמיכה"
-     }
-    ]
-   }
-  }
- ]
+ "generated_at": "2026-12-02T17:44:16Z",
+ "scanned": 1699,
+ "missing": 30,
+ "elapsed_seconds": 290.3,
+ "findings": []
 }
