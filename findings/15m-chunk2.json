@@ -2,12 +2,90 @@
  "interval": "15m",
  "period": "1mo",
  "universe": "all_us",
- "run_id": "46632164359",
+ "run_id": "46934100761",
  "chunk_index": 2,
  "chunks": 4,
- "generated_at": "2026-12-01T11:06:47Z",
- "scanned": 1696,
- "missing": 33,
- "elapsed_seconds": 368.0,
- "findings": []
+ "generated_at": "2026-12-02T17:42:43Z",
+ "scanned": 1699,
+ "missing": 30,
+ "elapsed_seconds": 197.6,
+ "findings": [
+  {
+   "symbol": "BYAH",
+   "price": 2.14,
+   "change_pct": 0.0,
+   "signal": true,
+   "score": 1.8,
+   "note": "פריצה חלשה",
+   "error": "",
+   "details": {
+    "category": "weak",
+    "quality": "weak",
+    "gap_up": true,
+    "zone_low": 1.5825,
+    "zone_high": 1.7275,
+    "zone_break_bar": 75,
+    "breakout_bar": 304,
+    "breakout_date": "2026-12-02",
+    "breakout_price": 1.84,
+    "breakout_volume": 21276442.0,
+    "prev_candle_volume": 1677.0,
+    "vol_avg120": 28879.22,
+    "vol_ratio120": 736.739,
+    "vol_window_start": 184,
+    "swing_high_bar": 313,
+    "swing_high_price": 2.45,
+    "swing_low_bar": 315,
+    "swing_low_price": 2.08,
+    "low_candle_volume": 744271.0,
+    "up_steps": [
+     10918833.0,
+     353406.5,
+     2108277.5
+    ],
+    "down_steps": [],
+    "up_steps_ok": false,
+    "down_steps_ok": false,
+    "trigger_vol_plus": false,
+    "trigger_hammer": false,
+    "retest_start_bar": 313,
+    "retest_end_bar": 315,
+    "interval": "15m",
+    "correlation": [
+     {
+      "segment": "breakout",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "up",
+      "reading": "bullish",
+      "line": "ווליום פריצה 21,276,442 מעל הנר הקודם 1,677"
+     },
+     {
+      "segment": "rise",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "down",
+      "reading": "bearish",
+      "line": "עלית קונים דועכת מהפריצה - פריצה חלשה"
+     },
+     {
+      "segment": "breakout",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "none",
+      "reading": "neutral",
+      "line": "הפריצה היתה בגאפ למעלה - רוב הגאפים נסגרים מתישהו (דגל אזהרה)"
+     },
+     {
+      "segment": "retest",
+      "price_dir": "down",
+      "side": "sellers",
+      "vol_trend": "none",
+      "reading": "neutral",
+      "line": "הירידה עוד לא הגיעה לאזור - ממתין לבדיקת תמיכה"
+     }
+    ]
+   }
+  }
+ ]
 }
