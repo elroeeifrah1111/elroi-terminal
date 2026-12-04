@@ -2,13 +2,13 @@
  "interval": "1d",
  "period": "1y",
  "universe": "all_us",
- "run_id": "47208734442",
+ "run_id": "47322328791",
  "chunk_index": 1,
  "chunks": 4,
- "generated_at": "2026-12-03T21:42:32Z",
- "scanned": 1715,
- "missing": 6,
- "elapsed_seconds": 231.7,
+ "generated_at": "2026-12-04T11:10:39Z",
+ "scanned": 1711,
+ "missing": 9,
+ "elapsed_seconds": 143.6,
  "findings": [
   {
    "symbol": "LYEL",
@@ -36,15 +36,15 @@
     "swing_high_bar": 248,
     "swing_high_price": 19.42,
     "swing_low_bar": 250,
-    "swing_low_price": 15.6,
-    "low_candle_volume": 232054.0,
+    "swing_low_price": 15.56,
+    "low_candle_volume": 264000.0,
     "up_steps": [
      162700.0,
      273300.0
     ],
     "down_steps": [
      247700.0,
-     232054.0
+     264000.0
     ],
     "up_steps_ok": true,
     "down_steps_ok": false,
@@ -77,6 +77,59 @@
       "vol_trend": "up",
       "reading": "bearish",
       "line": "צ'אנק בדיקה: ווליום מוכרים לא דועך"
+     }
+    ]
+   }
+  },
+  {
+   "symbol": "PRCT",
+   "price": 28.92,
+   "change_pct": 8.93,
+   "signal": true,
+   "score": 2.0,
+   "note": "פריצה טריה",
+   "error": "",
+   "details": {
+    "category": "fresh",
+    "gap_up": false,
+    "zone_low": 26.1164,
+    "zone_high": 27.4036,
+    "zone_break_bar": 56,
+    "breakout_bar": 250,
+    "breakout_date": "2026-12-03",
+    "breakout_price": 28.92,
+    "breakout_volume": 1884500.0,
+    "prev_candle_volume": 1443500.0,
+    "vol_avg120": 1463607.5,
+    "vol_ratio120": 1.288,
+    "vol_window_start": 130,
+    "swing_high_bar": 250,
+    "swing_high_price": 29.75,
+    "up_steps": [],
+    "down_steps": [],
+    "up_steps_ok": false,
+    "down_steps_ok": false,
+    "trigger_vol_plus": false,
+    "trigger_hammer": false,
+    "retest_start_bar": 250,
+    "retest_end_bar": 250,
+    "interval": "1d",
+    "correlation": [
+     {
+      "segment": "breakout",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "up",
+      "reading": "bullish",
+      "line": "ווליום פריצה 1,884,500 מעל הנר הקודם 1,443,500"
+     },
+     {
+      "segment": "rise",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "none",
+      "reading": "neutral",
+      "line": "צ'אנק עליה: עוד אין מספיק נרות קונים לקריאה"
      }
     ]
    }
