@@ -2,66 +2,12 @@
  "interval": "1d",
  "period": "1y",
  "universe": "all_us",
- "run_id": "47208734442",
+ "run_id": "47322328791",
  "chunk_index": 2,
  "chunks": 4,
- "generated_at": "2026-12-03T21:42:52Z",
- "scanned": 1716,
- "missing": 5,
- "elapsed_seconds": 244.4,
- "findings": [
-  {
-   "symbol": "PRCT",
-   "price": 28.92,
-   "change_pct": 8.93,
-   "signal": true,
-   "score": 2.0,
-   "note": "פריצה טריה",
-   "error": "",
-   "details": {
-    "category": "fresh",
-    "gap_up": false,
-    "zone_low": 26.1164,
-    "zone_high": 27.4036,
-    "zone_break_bar": 56,
-    "breakout_bar": 250,
-    "breakout_date": "2026-12-03",
-    "breakout_price": 28.92,
-    "breakout_volume": 1883555.0,
-    "prev_candle_volume": 1443500.0,
-    "vol_avg120": 1463607.5,
-    "vol_ratio120": 1.287,
-    "vol_window_start": 130,
-    "swing_high_bar": 250,
-    "swing_high_price": 29.74,
-    "up_steps": [],
-    "down_steps": [],
-    "up_steps_ok": false,
-    "down_steps_ok": false,
-    "trigger_vol_plus": false,
-    "trigger_hammer": false,
-    "retest_start_bar": 250,
-    "retest_end_bar": 250,
-    "interval": "1d",
-    "correlation": [
-     {
-      "segment": "breakout",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "up",
-      "reading": "bullish",
-      "line": "ווליום פריצה 1,883,555 מעל הנר הקודם 1,443,500"
-     },
-     {
-      "segment": "rise",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "none",
-      "reading": "neutral",
-      "line": "צ'אנק עליה: עוד אין מספיק נרות קונים לקריאה"
-     }
-    ]
-   }
-  }
- ]
+ "generated_at": "2026-12-04T11:11:05Z",
+ "scanned": 1713,
+ "missing": 7,
+ "elapsed_seconds": 176.7,
+ "findings": []
 }
