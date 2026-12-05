@@ -2,12 +2,84 @@
  "interval": "1d",
  "period": "1y",
  "universe": "all_us",
- "run_id": "47322328791",
+ "run_id": "47474680774",
  "chunk_index": 3,
  "chunks": 4,
- "generated_at": "2026-12-04T11:11:08Z",
- "scanned": 1715,
+ "generated_at": "2026-12-05T03:47:04Z",
+ "scanned": 1714,
  "missing": 5,
- "elapsed_seconds": 177.4,
- "findings": []
+ "elapsed_seconds": 278.8,
+ "findings": [
+  {
+   "symbol": "LYEL",
+   "price": 16.96,
+   "change_pct": 8.03,
+   "signal": true,
+   "score": 2.5,
+   "note": "פריצת בסיס בבדיקת תמיכה",
+   "error": "",
+   "details": {
+    "category": "retest",
+    "quality": "strong",
+    "gap_up": false,
+    "zone_low": 14.9121,
+    "zone_high": 15.9213,
+    "zone_break_bar": 121,
+    "breakout_bar": 246,
+    "breakout_date": "2026-11-30",
+    "breakout_price": 16.43,
+    "breakout_volume": 162700.0,
+    "prev_candle_volume": 100400.0,
+    "vol_avg120": 188761.67,
+    "vol_ratio120": 0.862,
+    "vol_window_start": 126,
+    "swing_high_bar": 247,
+    "swing_high_price": 19.42,
+    "swing_low_bar": 249,
+    "swing_low_price": 15.56,
+    "low_candle_volume": 264000.0,
+    "up_steps": [
+     162700.0,
+     273300.0
+    ],
+    "down_steps": [
+     247700.0,
+     264000.0
+    ],
+    "up_steps_ok": true,
+    "down_steps_ok": false,
+    "trigger_vol_plus": false,
+    "trigger_hammer": false,
+    "retest_start_bar": 247,
+    "retest_end_bar": 249,
+    "interval": "1d",
+    "correlation": [
+     {
+      "segment": "breakout",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "up",
+      "reading": "bullish",
+      "line": "ווליום פריצה 162,700 מעל הנר הקודם 100,400"
+     },
+     {
+      "segment": "rise",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "up",
+      "reading": "bullish",
+      "line": "צ'אנק עליה: ווליום קונים עולה נר אחרי נר"
+     },
+     {
+      "segment": "retest",
+      "price_dir": "down",
+      "side": "sellers",
+      "vol_trend": "up",
+      "reading": "bearish",
+      "line": "צ'אנק בדיקה: ווליום מוכרים לא דועך"
+     }
+    ]
+   }
+  }
+ ]
 }
