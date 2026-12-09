@@ -2,17 +2,101 @@
  "interval": "15m",
  "period": "1mo",
  "universe": "all_us",
- "run_id": "48013480377",
+ "run_id": "48247221528",
  "chunk_index": 1,
  "chunks": 4,
- "generated_at": "2026-12-08T07:51:31Z",
- "scanned": 1692,
- "missing": 27,
- "elapsed_seconds": 298.9,
+ "generated_at": "2026-12-09T06:56:41Z",
+ "scanned": 1694,
+ "missing": 25,
+ "elapsed_seconds": 219.1,
  "findings": [
   {
+   "symbol": "BYAH",
+   "price": 1.62,
+   "change_pct": 0.62,
+   "signal": true,
+   "score": 2.5,
+   "note": "פריצת בסיס בבדיקת תמיכה",
+   "error": "",
+   "details": {
+    "category": "retest",
+    "quality": "weak",
+    "gap_up": true,
+    "zone_low": 1.4573,
+    "zone_high": 1.6169,
+    "zone_break_bar": 58,
+    "breakout_bar": 264,
+    "breakout_date": "2026-12-02",
+    "breakout_price": 1.84,
+    "breakout_volume": 21276442.0,
+    "prev_candle_volume": 1677.0,
+    "vol_avg120": 28879.22,
+    "vol_ratio120": 736.739,
+    "vol_window_start": 144,
+    "swing_high_bar": 292,
+    "swing_high_price": 2.99,
+    "swing_low_bar": 371,
+    "swing_low_price": 1.52,
+    "low_candle_volume": 4073.0,
+    "up_steps": [
+     5636119.75,
+     1186538.75,
+     273502.75,
+     411805.5
+    ],
+    "down_steps": [
+     540382.0,
+     208463.0,
+     68213.0,
+     85952.0,
+     47663.0
+    ],
+    "up_steps_ok": false,
+    "down_steps_ok": false,
+    "trigger_vol_plus": false,
+    "trigger_hammer": false,
+    "retest_start_bar": 292,
+    "retest_end_bar": 371,
+    "interval": "15m",
+    "correlation": [
+     {
+      "segment": "breakout",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "up",
+      "reading": "bullish",
+      "line": "ווליום פריצה 21,276,442 מעל הנר הקודם 1,677"
+     },
+     {
+      "segment": "rise",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "down",
+      "reading": "bearish",
+      "line": "עלית קונים דועכת מהפריצה - פריצה חלשה"
+     },
+     {
+      "segment": "breakout",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "none",
+      "reading": "neutral",
+      "line": "הפריצה היתה בגאפ למעלה - רוב הגאפים נסגרים מתישהו (דגל אזהרה)"
+     },
+     {
+      "segment": "retest",
+      "price_dir": "down",
+      "side": "sellers",
+      "vol_trend": "up",
+      "reading": "bearish",
+      "line": "צ'אנק בדיקה: ווליום מוכרים לא דועך"
+     }
+    ]
+   }
+  },
+  {
    "symbol": "TROX",
-   "price": 2.17,
+   "price": 1.98,
    "change_pct": 0.0,
    "signal": true,
    "score": 2.5,
@@ -42,7 +126,7 @@
      349881.6,
      132991.3,
      203183.9,
-     102310.7,
+     102312.8,
      125637.57
     ],
     "down_steps": [],
