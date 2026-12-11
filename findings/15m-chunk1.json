@@ -2,12 +2,66 @@
  "interval": "15m",
  "period": "1mo",
  "universe": "all_us",
- "run_id": "48526160739",
+ "run_id": "48774911517",
  "chunk_index": 1,
  "chunks": 4,
- "generated_at": "2026-12-10T10:38:35Z",
- "scanned": 1697,
- "missing": 21,
- "elapsed_seconds": 308.1,
- "findings": []
+ "generated_at": "2026-12-11T11:42:39Z",
+ "scanned": 1690,
+ "missing": 29,
+ "elapsed_seconds": 238.2,
+ "findings": [
+  {
+   "symbol": "ONFO",
+   "price": 0.5,
+   "change_pct": 6.38,
+   "signal": true,
+   "score": 2.0,
+   "note": "פריצה טריה",
+   "error": "",
+   "details": {
+    "category": "fresh",
+    "gap_up": false,
+    "zone_low": 0.4489,
+    "zone_high": 0.4889,
+    "zone_break_bar": 163,
+    "breakout_bar": 475,
+    "breakout_date": "2026-12-10",
+    "breakout_price": 0.5,
+    "breakout_volume": 10618.0,
+    "prev_candle_volume": 1327.0,
+    "vol_avg120": 9668.96,
+    "vol_ratio120": 1.098,
+    "vol_window_start": 355,
+    "swing_high_bar": 475,
+    "swing_high_price": 0.5,
+    "up_steps": [],
+    "down_steps": [],
+    "up_steps_ok": false,
+    "down_steps_ok": false,
+    "trigger_vol_plus": false,
+    "trigger_hammer": false,
+    "retest_start_bar": 475,
+    "retest_end_bar": 475,
+    "interval": "15m",
+    "correlation": [
+     {
+      "segment": "breakout",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "up",
+      "reading": "bullish",
+      "line": "ווליום פריצה 10,618 מעל הנר הקודם 1,327"
+     },
+     {
+      "segment": "rise",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "none",
+      "reading": "neutral",
+      "line": "צ'אנק עליה: עוד אין מספיק נרות קונים לקריאה"
+     }
+    ]
+   }
+  }
+ ]
 }
