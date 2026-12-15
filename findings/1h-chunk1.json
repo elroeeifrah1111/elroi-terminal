@@ -2,12 +2,12 @@
  "interval": "1h",
  "period": "1mo",
  "universe": "all_us",
- "run_id": "48971037547",
+ "run_id": "49584744138",
  "chunk_index": 1,
  "chunks": 4,
- "generated_at": "2026-12-12T11:57:29Z",
- "scanned": 1691,
- "missing": 26,
- "elapsed_seconds": 213.4,
+ "generated_at": "2026-12-15T16:11:21Z",
+ "scanned": 1674,
+ "missing": 42,
+ "elapsed_seconds": 279.0,
  "findings": []
 }
