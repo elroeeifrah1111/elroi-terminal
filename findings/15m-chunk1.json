@@ -2,84 +2,12 @@
  "interval": "15m",
  "period": "1mo",
  "universe": "all_us",
- "run_id": "48971037547",
+ "run_id": "49584744138",
  "chunk_index": 1,
  "chunks": 4,
- "generated_at": "2026-12-12T11:57:42Z",
- "scanned": 1691,
- "missing": 26,
- "elapsed_seconds": 232.0,
- "findings": [
-  {
-   "symbol": "ONFO",
-   "price": 0.48,
-   "change_pct": 0.0,
-   "signal": true,
-   "score": 2.5,
-   "note": "פריצת בסיס בבדיקת תמיכה",
-   "error": "",
-   "details": {
-    "category": "retest",
-    "quality": "weak",
-    "gap_up": false,
-    "zone_low": 0.4489,
-    "zone_high": 0.4889,
-    "zone_break_bar": 147,
-    "breakout_bar": 459,
-    "breakout_date": "2026-12-10",
-    "breakout_price": 0.5,
-    "breakout_volume": 10618.0,
-    "prev_candle_volume": 1327.0,
-    "vol_avg120": 9668.96,
-    "vol_ratio120": 1.098,
-    "vol_window_start": 339,
-    "swing_high_bar": 459,
-    "swing_high_price": 0.5,
-    "swing_low_bar": 460,
-    "swing_low_price": 0.45,
-    "low_candle_volume": 6980.0,
-    "up_steps": [
-     10618.0,
-     60311.0,
-     3666.0,
-     21211.0,
-     29152.0
-    ],
-    "down_steps": [],
-    "up_steps_ok": false,
-    "down_steps_ok": false,
-    "trigger_vol_plus": false,
-    "trigger_hammer": false,
-    "retest_start_bar": 459,
-    "retest_end_bar": 460,
-    "interval": "15m",
-    "correlation": [
-     {
-      "segment": "breakout",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "up",
-      "reading": "bullish",
-      "line": "ווליום פריצה 10,618 מעל הנר הקודם 1,327"
-     },
-     {
-      "segment": "rise",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "down",
-      "reading": "bearish",
-      "line": "עלית קונים דועכת מהפריצה - פריצה חלשה"
-     },
-     {
-      "segment": "retest",
-      "price_dir": "down",
-      "side": "sellers",
-      "vol_trend": "up",
-      "reading": "bearish",
-      "line": "צ'אנק בדיקה: ווליום מוכרים לא דועך"
-     }
-    ]
-   }
-  }
- ]
+ "generated_at": "2026-12-15T16:13:16Z",
+ "scanned": 1671,
+ "missing": 45,
+ "elapsed_seconds": 385.6,
+ "findings": []
 }
