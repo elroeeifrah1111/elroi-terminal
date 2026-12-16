@@ -1588,6 +1588,10 @@ class ScanIngestRequest(BaseModel):
     chunk_index: int = 0
     chunks: int = 1
     findings: List[Dict] = []
+    # BASE_WATCH candidates ride along in the payload/findings JSON
+    # for the realtime watcher; they are deliberately NOT merged
+    # into last_results, so display and notifications are unchanged.
+    watch_findings: List[Dict] = []
     scanned: int = 0
 
 
@@ -1643,6 +1647,59 @@ def _ingest_staged(scan_id: int, run_id: str):
         else:
             staged[r["chunk_index"]] = payload if isinstance(payload, list) else []
     return staged, total, notified_keys
+
+
+class RealtimeNotifyRequest(BaseModel):
+    caption: str = ""
+    photo_b64: str = ""
+
+
+@router.post("/api/realtime/notify")
+def api_realtime_notify(req: RealtimeNotifyRequest, request: Request):
+    """Send one Telegram photo+caption via the terminal's existing
+    bot, for the realtime watcher. Same INGEST_SECRET auth as scan
+    ingest, so the bot token never leaves the terminal. Caption is
+    sent as plain text (no Markdown parsing to break on Hebrew)."""
+    secret = os.getenv("INGEST_SECRET", "").strip()
+    if not secret:
+        raise HTTPException(status_code=503,
+                            detail="notify disabled (INGEST_SECRET unset)")
+    provided = request.headers.get("x-ingest-secret", "")
+    if not hmac.compare_digest(provided, secret):
+        raise HTTPException(status_code=403,
+                            detail="invalid ingest secret")
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        raise HTTPException(status_code=503,
+                            detail="telegram not configured")
+    caption = (req.caption or "")[:1024]
+    url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}"
+    try:
+        if req.photo_b64:
+            import base64 as _b64
+            png = _b64.b64decode(req.photo_b64, validate=True)
+            if len(png) > 5_000_000:
+                raise HTTPException(status_code=413,
+                                    detail="photo too large")
+            resp = requests.post(
+                url + "/sendPhoto",
+                data={"chat_id": TELEGRAM_CHAT_ID, "caption": caption},
+                files={"photo": ("chart.png", png, "image/png")},
+                timeout=20)
+        else:
+            resp = requests.post(
+                url + "/sendMessage",
+                json={"chat_id": TELEGRAM_CHAT_ID, "text": caption},
+                timeout=20)
+    except HTTPException:
+        raise
+    except Exception as err:
+        raise HTTPException(status_code=502,
+                            detail=f"telegram send failed: {err}")
+    if resp.status_code != 200:
+        raise HTTPException(
+            status_code=502,
+            detail=f"telegram API {resp.status_code}: {resp.text[:200]}")
+    return {"ok": True}
 
 
 @router.post("/api/scans/ingest")

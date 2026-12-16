@@ -592,6 +592,15 @@ def _normalize_result(raw: Any, base: Dict[str, Any]) -> Dict[str, Any]:
             clean = _sanitize_details(det)
             if clean:
                 base["details"] = clean
+        # BASE_WATCH export for realtime alerts: list of watch-zone
+        # details, sanitized like details. Kept separate from
+        # signal/details so terminal display and existing Telegram
+        # notifications are unchanged.
+        watch = raw.get("watch")
+        if isinstance(watch, list) and watch:
+            clean_watch = _sanitize_details(watch[:3])
+            if clean_watch:
+                base["watch"] = clean_watch
     elif isinstance(raw, bool):
         base["signal"] = raw
     elif isinstance(raw, (int, float)):
@@ -1991,6 +2000,10 @@ def indicator(df):
             base_bars = bb_lim - z["break_bar"]
             base_ready = (z["retests"] >= MIN_RES_RETESTS
                           and rounds >= MIN_ROUNDS and base_bars >= MIN_BASE_BARS)
+            # מצב אחרון לייצוא BASE_WATCH בסוף indicator()
+            z["base_ready_now"] = bool(base_ready)
+            z["watch_zlo"] = float(zlo)
+            z["watch_zup"] = float(zup)
             if (SHOW_SIGNALS and not z["watch_fired"]
                     and z["bo_bar"] is None and base_ready):
                 z["watch_fired"] = True
@@ -2292,9 +2305,58 @@ def indicator(df):
                 if SHOW_SIGNALS:
                     _mark(i, "buy", "C&H BO")
 
+    # שדות קרבה להתראות מיידיות: ATR של הטווח, חציון טווח 20
+    # נרות כגיבוי, ווליום הנר הסגור האחרון ומחיר אחרון. בלי אלה
+    # אי אפשר לחמש מועמד לפי מרחק ב-ATR (ראה SCAN_EXPORT_PATCH).
+    _atr_last = float(atr_s[-1]) if n else float("nan")
+    _ranges = (high[-20:] - low[-20:]) if n else []
+    _ranges = [float(r) for r in _ranges if r == r]
+    _median_range = float(np.median(_ranges)) if _ranges else None
+    _atr_tf = (_atr_last if _atr_last == _atr_last and _atr_last > 0
+               else _median_range)
+    _last_vol = float(vol[-1]) if n and vol[-1] == vol[-1] else None
+    _last_price = float(close[-1]) if n else None
+    if _bo_state.get("details") is not None:
+        _bo_state["details"]["atr_tf"] = _atr_tf
+        _bo_state["details"]["median_range"] = _median_range
+        _bo_state["details"]["last_candle_volume"] = _last_vol
+        _bo_state["details"]["last_price"] = _last_price
+    # ייצוא BASE_WATCH: בסיס בנוי, אזור שבור, עוד לא פרץ. אלה
+    # המועמדים להתראה מיידית ברגע החצייה הראשונה - עד היום הם
+    # לא יצאו מהסריקה בכלל. מיוצאים בנפרד מ-details כדי לא
+    # לערבב עם קטגוריות אחרי-פריצה בתצוגה ובהתראות הקיימות.
+    _watch = []
+    for _z in zones:
+        if (_z.get("broken") and _z["bo_bar"] is None
+                and _z.get("base_ready_now")
+                and not _z.get("struct_dead")):
+            _watch.append({
+                "category": "watch",
+                "zone_low": round(float(_z["watch_zlo"]), 4),
+                "zone_high": round(float(_z["watch_zup"]), 4),
+                "zone_break_bar": int(_z["break_bar"]),
+                "atr_tf": _atr_tf,
+                "median_range": _median_range,
+                "last_candle_volume": _last_vol,
+                "last_price": _last_price,
+                "interval": str(INTERVAL),
+            })
+    if _watch and _last_price:
+        _watch.sort(key=lambda w: min(
+            abs(_last_price - w["zone_low"]),
+            abs(_last_price - w["zone_high"])))
+        _deduped = []
+        for _w in _watch:
+            if any(abs(_w["zone_high"] - _d["zone_high"])
+                   <= 0.001 * max(_w["zone_high"], 1.0)
+                   for _d in _deduped):
+                continue
+            _deduped.append(_w)
+        _watch = _deduped[:3]
     _out = {"markers": markers,
             "BASE_FRESH": _fresh_series,
-            "BASE_RETEST": _retest_series}
+            "BASE_RETEST": _retest_series,
+            "watch": _watch}
     if _bo_state.get("details") is not None:
         _out["details"] = _bo_state["details"]
     _cz = _bo_state.get("chart_zone")
@@ -2356,7 +2418,8 @@ def scan(df):
             and last - int(det["trigger_bar"]) <= 4:
         base_hit, base_score, base_note = True, 3.0, "פריצת בסיס מאושרת"
     if not recent and not base_hit:
-        return {"signal": False, "score": 0.0, "note": ""}
+        return {"signal": False, "score": 0.0, "note": "",
+                "watch": out.get("watch") or []}
     weights = {"BASE_BO": 3.0, "BASE_WATCH": 2.0, "C&H BO": 1.5,
                "Breakout": 1.0, "C&H": 1.0, "Round": 0.5}
     names = sorted({str(m.get("text", "?")) for m in recent})
@@ -2372,6 +2435,8 @@ def scan(df):
     # פרטים מובנים של הסטאפ - מצורפים כשהקטגוריה עצמה היא האירוע
     if base_hit:
         res["details"] = det
+    if out.get("watch"):
+        res["watch"] = out["watch"]
     return res
 ''')
 
@@ -2820,6 +2885,10 @@ def indicator(df):
             base_bars = bb_lim - z["break_bar"]
             base_ready = (z["retests"] >= MIN_RES_RETESTS
                           and rounds >= MIN_ROUNDS and base_bars >= MIN_BASE_BARS)
+            # מצב אחרון לייצוא BASE_WATCH בסוף indicator()
+            z["base_ready_now"] = bool(base_ready)
+            z["watch_zlo"] = float(zlo)
+            z["watch_zup"] = float(zup)
             if (SHOW_SIGNALS and not z["watch_fired"]
                     and z["bo_bar"] is None and base_ready):
                 z["watch_fired"] = True
@@ -3121,9 +3190,58 @@ def indicator(df):
                 if SHOW_SIGNALS:
                     _mark(i, "buy", "C&H BO")
 
+    # שדות קרבה להתראות מיידיות: ATR של הטווח, חציון טווח 20
+    # נרות כגיבוי, ווליום הנר הסגור האחרון ומחיר אחרון. בלי אלה
+    # אי אפשר לחמש מועמד לפי מרחק ב-ATR (ראה SCAN_EXPORT_PATCH).
+    _atr_last = float(atr_s[-1]) if n else float("nan")
+    _ranges = (high[-20:] - low[-20:]) if n else []
+    _ranges = [float(r) for r in _ranges if r == r]
+    _median_range = float(np.median(_ranges)) if _ranges else None
+    _atr_tf = (_atr_last if _atr_last == _atr_last and _atr_last > 0
+               else _median_range)
+    _last_vol = float(vol[-1]) if n and vol[-1] == vol[-1] else None
+    _last_price = float(close[-1]) if n else None
+    if _bo_state.get("details") is not None:
+        _bo_state["details"]["atr_tf"] = _atr_tf
+        _bo_state["details"]["median_range"] = _median_range
+        _bo_state["details"]["last_candle_volume"] = _last_vol
+        _bo_state["details"]["last_price"] = _last_price
+    # ייצוא BASE_WATCH: בסיס בנוי, אזור שבור, עוד לא פרץ. אלה
+    # המועמדים להתראה מיידית ברגע החצייה הראשונה - עד היום הם
+    # לא יצאו מהסריקה בכלל. מיוצאים בנפרד מ-details כדי לא
+    # לערבב עם קטגוריות אחרי-פריצה בתצוגה ובהתראות הקיימות.
+    _watch = []
+    for _z in zones:
+        if (_z.get("broken") and _z["bo_bar"] is None
+                and _z.get("base_ready_now")
+                and not _z.get("struct_dead")):
+            _watch.append({
+                "category": "watch",
+                "zone_low": round(float(_z["watch_zlo"]), 4),
+                "zone_high": round(float(_z["watch_zup"]), 4),
+                "zone_break_bar": int(_z["break_bar"]),
+                "atr_tf": _atr_tf,
+                "median_range": _median_range,
+                "last_candle_volume": _last_vol,
+                "last_price": _last_price,
+                "interval": str(INTERVAL),
+            })
+    if _watch and _last_price:
+        _watch.sort(key=lambda w: min(
+            abs(_last_price - w["zone_low"]),
+            abs(_last_price - w["zone_high"])))
+        _deduped = []
+        for _w in _watch:
+            if any(abs(_w["zone_high"] - _d["zone_high"])
+                   <= 0.001 * max(_w["zone_high"], 1.0)
+                   for _d in _deduped):
+                continue
+            _deduped.append(_w)
+        _watch = _deduped[:3]
     _out = {"markers": markers,
             "BASE_FRESH": _fresh_series,
-            "BASE_RETEST": _retest_series}
+            "BASE_RETEST": _retest_series,
+            "watch": _watch}
     if _bo_state.get("details") is not None:
         _out["details"] = _bo_state["details"]
     _cz = _bo_state.get("chart_zone")
@@ -3158,25 +3276,27 @@ def scan(df):
     n = len(df)
     last = n - 1
     det = out.get("details")
+    watch = out.get("watch") or []
     if not isinstance(det, dict):
-        return {"signal": False, "score": 0.0, "note": ""}
+        return {"signal": False, "score": 0.0, "note": "",
+                "watch": watch}
     cat = det.get("category")
     bb = int(det.get("breakout_bar") or 0)
     if (cat == "confirmed" and det.get("trigger_bar") is not None
             and last - int(det["trigger_bar"]) <= 4):
         return {"signal": True, "score": 3.0,
-                "note": "פריצת בסיס מאושרת", "details": det}
+                "note": "פריצת בסיס מאושרת", "details": det, "watch": watch}
     if cat == "retest":
         return {"signal": True, "score": 2.5,
-                "note": "פריצת בסיס בבדיקת תמיכה", "details": det}
+                "note": "פריצת בסיס בבדיקת תמיכה", "details": det, "watch": watch}
     if cat == "weak" and last - bb <= 14:
         return {"signal": True, "score": 1.8,
-                "note": "פריצה חלשה", "details": det}
+                "note": "פריצה חלשה", "details": det, "watch": watch}
     if cat == "waiting" and last - bb <= 59:
         return {"signal": True, "score": 2.2,
-                "note": "ממתינה לבדיקת תמיכה", "details": det}
+                "note": "ממתינה לבדיקת תמיכה", "details": det, "watch": watch}
     if cat == "fresh" and last - bb <= 4:
         return {"signal": True, "score": 2.0, "note": "פריצה טריה",
                 "details": det}
-    return {"signal": False, "score": 0.0, "note": ""}
+    return {"signal": False, "score": 0.0, "note": "", "watch": watch}
 '''

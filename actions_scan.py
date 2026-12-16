@@ -111,6 +111,22 @@ def shape(r: Dict) -> Dict:
             "details": r.get("details")}
 
 
+def shape_watch(r: Dict) -> List[Dict]:
+    """BASE_WATCH candidates of one symbol, shaped like findings but
+    exported separately (watch_findings) so terminal display and
+    existing Telegram notifications stay unchanged. The realtime
+    watcher arms these by ATR distance."""
+    out = []
+    for det in r.get("watch") or []:
+        if isinstance(det, dict) and det.get("zone_high"):
+            out.append({**{k: r.get(k) for k in
+                           ("symbol", "price", "change_pct")},
+                        "signal": False, "score": 0.0,
+                        "note": "בסיס בנוי, עוד לא פרץ",
+                        "details": det})
+    return out
+
+
 def run_pass(symbols: List[str], interval: str, period: str,
              code: str) -> Dict:
     """Chunked pass over this job's symbol slice. Returns findings
@@ -118,6 +134,7 @@ def run_pass(symbols: List[str], interval: str, period: str,
     intraday = interval not in ("1d", "1wk", "1mo")
     size = CHUNK_INTRADAY if intraday else CHUNK_DAILY
     findings: List[Dict] = []
+    watch_findings: List[Dict] = []
     scanned = 0
     missing = 0
     total_chunks = max(1, (len(symbols) + size - 1) // size)
@@ -131,12 +148,16 @@ def run_pass(symbols: List[str], interval: str, period: str,
             results = scanner.run_scan(code, candles, language="python",
                                        interval=interval)
             findings.extend(shape(r) for r in results if r.get("signal"))
+            for r in results:
+                watch_findings.extend(shape_watch(r))
         logger.info("sub-chunk %d/%d: %d symbols, %d with data, "
                     "%d findings so far, %.1fs",
                     idx + 1, total_chunks, len(chunk), len(candles),
                     len(findings), time.time() - t0)
     findings.sort(key=lambda r: (-(r.get("score") or 0), r["symbol"]))
-    return {"findings": findings, "scanned": scanned, "missing": missing}
+    watch_findings.sort(key=lambda r: r["symbol"])
+    return {"findings": findings, "watch_findings": watch_findings,
+            "scanned": scanned, "missing": missing}
 
 
 # ----------------------------------------------------------------------------
@@ -238,6 +259,7 @@ def main() -> int:
         "missing": out["missing"],
         "elapsed_seconds": elapsed,
         "findings": out["findings"],
+        "watch_findings": out["watch_findings"],
     }
 
     os.makedirs(args.out_dir, exist_ok=True)
@@ -248,8 +270,10 @@ def main() -> int:
     fpath = os.path.join(args.out_dir, fname)
     with open(fpath, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
-    logger.info("wrote %s: %d findings, %d scanned, %d missing, %.1fs",
-                fpath, len(out["findings"]), out["scanned"],
+    logger.info("wrote %s: %d findings, %d watch, %d scanned, "
+                "%d missing, %.1fs",
+                fpath, len(out["findings"]),
+                len(out["watch_findings"]), out["scanned"],
                 out["missing"], elapsed)
 
     if args.no_ingest:
