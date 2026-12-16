@@ -2,81 +2,12 @@
  "interval": "1d",
  "period": "1y",
  "universe": "all_us",
- "run_id": "49584744138",
+ "run_id": "49768895519",
  "chunk_index": 2,
  "chunks": 4,
- "generated_at": "2026-12-15T16:11:09Z",
- "scanned": 1711,
- "missing": 5,
- "elapsed_seconds": 262.8,
- "findings": [
-  {
-   "symbol": "REED",
-   "price": 3.27,
-   "change_pct": 23.4,
-   "signal": true,
-   "score": 1.8,
-   "note": "פריצה חלשה",
-   "error": "",
-   "details": {
-    "category": "weak",
-    "quality": "weak",
-    "gap_up": true,
-    "zone_low": 1.8512,
-    "zone_high": 2.0822,
-    "zone_break_bar": 102,
-    "breakout_bar": 245,
-    "breakout_date": "2026-12-07",
-    "breakout_price": 2.21,
-    "breakout_volume": 112000.0,
-    "prev_candle_volume": 16600.0,
-    "vol_avg120": 638202.5,
-    "vol_ratio120": 0.175,
-    "vol_window_start": 125,
-    "swing_high_bar": 251,
-    "swing_high_price": 3.43,
-    "up_steps": [
-     112000.0,
-     85900.0,
-     100100.0,
-     104000.0,
-     106293.0
-    ],
-    "down_steps": [],
-    "up_steps_ok": false,
-    "down_steps_ok": false,
-    "trigger_vol_plus": false,
-    "trigger_hammer": false,
-    "retest_start_bar": 251,
-    "retest_end_bar": 245,
-    "interval": "1d",
-    "correlation": [
-     {
-      "segment": "breakout",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "up",
-      "reading": "bullish",
-      "line": "ווליום פריצה 112,000 מעל הנר הקודם 16,600"
-     },
-     {
-      "segment": "rise",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "down",
-      "reading": "bearish",
-      "line": "עלית קונים דועכת מהפריצה - פריצה חלשה"
-     },
-     {
-      "segment": "breakout",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "none",
-      "reading": "neutral",
-      "line": "הפריצה היתה בגאפ למעלה - רוב הגאפים נסגרים מתישהו (דגל אזהרה)"
-     }
-    ]
-   }
-  }
- ]
+ "generated_at": "2026-12-16T09:58:20Z",
+ "scanned": 1708,
+ "missing": 8,
+ "elapsed_seconds": 224.7,
+ "findings": []
 }
