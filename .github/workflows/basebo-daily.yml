@@ -70,7 +70,7 @@ jobs:
       # land on main mid-run - always pull --rebase BEFORE pushing, and
       # retry the pair a few times (20 matrix jobs commit in parallel;
       # each touches only its own findings file, so rebases are clean).
-            - name: Upload findings
+- name: Upload findings
         if: always()
         uses: actions/upload-artifact@v4
         with:
