@@ -59,26 +59,64 @@ jobs:
 
       # Always pull --rebase BEFORE push (commits may land on main
       # mid-run from the parallel matrix jobs) - see basebo-daily.yml.
-      - name: Commit findings
+      - name: Upload findings
         if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: findings-1wk-chunk${{ matrix.chunk }}
+          path: findings/1wk-chunk${{ matrix.chunk }}.json
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 7
+
+  commit:
+    needs: scan
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download findings artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: findings-*
+          path: artifacts
+        continue-on-error: true
+
+      - name: Commit findings
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
           git checkout -B main origin/main
-          git add findings/
-          if git diff --cached --quiet; then
-            echo "No findings changes to commit."
-            exit 0
-          fi
-          git commit -m "[skip render] Base breakout findings: 1wk chunk ${{ matrix.chunk }} (run ${{ github.run_id }})"
-          ok=0
-          for i in 1 2 3 4 5; do
-            if git pull --rebase origin main && git push origin main; then
-              ok=1
-              break
+          mkdir -p findings
+          shopt -s nullglob
+          files=(artifacts/*/*.json)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No findings artifacts downloaded - nothing to commit."
+          else
+            cp "${files[@]}" findings/
+            git add findings/
+            if git diff --cached --quiet; then
+              echo "No findings changes to commit."
+            else
+              git commit -m "[skip render] Base breakout findings: weekly (run ${{ github.run_id }})"
+              ok=0
+              for i in 1 2 3 4 5; do
+                if git pull --rebase origin main && git push origin main; then
+                  ok=1
+                  break
+                fi
+                echo "Push attempt $i failed - rebasing and retrying..."
+                sleep $((RANDOM % 20 + 5))
+              done
+              [ "$ok" -eq 1 ]
             fi
-            echo "Push attempt $i failed - rebasing and retrying..."
-            sleep 15
-          done
-          [ "$ok" -eq 1 ]
+          fi
+
+      - name: Fail if any scan chunk failed
+        if: needs.scan.result != 'success'
+        run: |
+          echo "Some scan chunks failed; findings above are partial."
+          exit 1
