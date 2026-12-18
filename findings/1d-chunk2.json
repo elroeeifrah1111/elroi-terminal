@@ -2,79 +2,12 @@
  "interval": "1d",
  "period": "1y",
  "universe": "all_us",
- "run_id": "49960576836",
+ "run_id": "50202293029",
  "chunk_index": 2,
  "chunks": 4,
- "generated_at": "2026-12-17T02:40:33Z",
+ "generated_at": "2026-12-18T12:07:48Z",
  "scanned": 1716,
  "missing": 6,
- "elapsed_seconds": 272.7,
- "findings": [
-  {
-   "symbol": "AVRX",
-   "price": 23.41,
-   "change_pct": 8.83,
-   "signal": true,
-   "score": 1.8,
-   "note": "פריצה חלשה",
-   "error": "",
-   "details": {
-    "category": "weak",
-    "quality": "weak",
-    "gap_up": true,
-    "zone_low": 8.1576,
-    "zone_high": 9.0974,
-    "zone_break_bar": 107,
-    "breakout_bar": 248,
-    "breakout_date": "2026-12-14",
-    "breakout_price": 20.15,
-    "breakout_volume": 189400.0,
-    "prev_candle_volume": 71000.0,
-    "vol_avg120": 1154504.17,
-    "vol_ratio120": 0.164,
-    "vol_window_start": 128,
-    "swing_high_bar": 250,
-    "swing_high_price": 23.42,
-    "up_steps": [
-     189400.0,
-     184600.0,
-     179311.0
-    ],
-    "down_steps": [],
-    "up_steps_ok": false,
-    "down_steps_ok": false,
-    "trigger_vol_plus": false,
-    "trigger_hammer": false,
-    "retest_start_bar": 250,
-    "retest_end_bar": 248,
-    "interval": "1d",
-    "correlation": [
-     {
-      "segment": "breakout",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "up",
-      "reading": "bullish",
-      "line": "ווליום פריצה 189,400 מעל הנר הקודם 71,000"
-     },
-     {
-      "segment": "rise",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "down",
-      "reading": "bearish",
-      "line": "עלית קונים דועכת מהפריצה - פריצה חלשה"
-     },
-     {
-      "segment": "breakout",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "none",
-      "reading": "neutral",
-      "line": "הפריצה היתה בגאפ למעלה - רוב הגאפים נסגרים מתישהו (דגל אזהרה)"
-     }
-    ]
-   }
-  }
- ]
+ "elapsed_seconds": 144.7,
+ "findings": []
 }
