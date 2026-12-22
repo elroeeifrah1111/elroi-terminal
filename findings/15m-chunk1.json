@@ -2,90 +2,12 @@
  "interval": "15m",
  "period": "1mo",
  "universe": "all_us",
- "run_id": "50425386973",
+ "run_id": "50962914459",
  "chunk_index": 1,
  "chunks": 4,
- "generated_at": "2026-12-19T01:33:43Z",
- "scanned": 1696,
- "missing": 26,
- "elapsed_seconds": 309.3,
- "findings": [
-  {
-   "symbol": "INHD",
-   "price": 1.92,
-   "change_pct": -7.69,
-   "signal": true,
-   "score": 2.5,
-   "note": "פריצת בסיס בבדיקת תמיכה",
-   "error": "",
-   "details": {
-    "category": "retest",
-    "quality": "weak",
-    "gap_up": true,
-    "zone_low": 1.7762,
-    "zone_high": 1.8438,
-    "zone_break_bar": 101,
-    "breakout_bar": 457,
-    "breakout_date": "2026-12-18",
-    "breakout_price": 1.85,
-    "breakout_volume": 43925.0,
-    "prev_candle_volume": 17906.0,
-    "vol_avg120": 5427.6,
-    "vol_ratio120": 8.093,
-    "vol_window_start": 337,
-    "swing_high_bar": 458,
-    "swing_high_price": 1.92,
-    "swing_low_bar": 465,
-    "swing_low_price": 1.81,
-    "low_candle_volume": 5490.0,
-    "up_steps": [
-     34990.5,
-     23356.0,
-     35477.5
-    ],
-    "down_steps": [],
-    "up_steps_ok": false,
-    "down_steps_ok": false,
-    "trigger_vol_plus": false,
-    "trigger_hammer": false,
-    "retest_start_bar": 458,
-    "retest_end_bar": 465,
-    "interval": "15m",
-    "correlation": [
-     {
-      "segment": "breakout",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "up",
-      "reading": "bullish",
-      "line": "ווליום פריצה 43,925 מעל הנר הקודם 17,906"
-     },
-     {
-      "segment": "rise",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "down",
-      "reading": "bearish",
-      "line": "עלית קונים דועכת מהפריצה - פריצה חלשה"
-     },
-     {
-      "segment": "breakout",
-      "price_dir": "up",
-      "side": "buyers",
-      "vol_trend": "none",
-      "reading": "neutral",
-      "line": "הפריצה היתה בגאפ למעלה - רוב הגאפים נסגרים מתישהו (דגל אזהרה)"
-     },
-     {
-      "segment": "retest",
-      "price_dir": "down",
-      "side": "sellers",
-      "vol_trend": "up",
-      "reading": "bearish",
-      "line": "צ'אנק בדיקה: ווליום מוכרים לא דועך"
-     }
-    ]
-   }
-  }
- ]
+ "generated_at": "2026-12-22T03:31:09Z",
+ "scanned": 1693,
+ "missing": 29,
+ "elapsed_seconds": 312.6,
+ "findings": []
 }
