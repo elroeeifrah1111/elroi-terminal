@@ -2,12 +2,91 @@
  "interval": "1d",
  "period": "1y",
  "universe": "all_us",
- "run_id": "51494944024",
+ "run_id": "51711105605",
  "chunk_index": 0,
  "chunks": 4,
- "generated_at": "2026-12-24T02:53:49Z",
+ "generated_at": "2026-12-25T02:46:25Z",
  "scanned": 1714,
  "missing": 8,
- "elapsed_seconds": 185.8,
- "findings": []
+ "elapsed_seconds": 309.1,
+ "findings": [
+  {
+   "symbol": "REED",
+   "price": 5.62,
+   "change_pct": 6.04,
+   "signal": true,
+   "score": 1.8,
+   "note": "פריצה חלשה",
+   "error": "",
+   "details": {
+    "category": "weak",
+    "quality": "weak",
+    "gap_up": true,
+    "zone_low": 1.8512,
+    "zone_high": 2.0822,
+    "zone_break_bar": 94,
+    "breakout_bar": 237,
+    "breakout_date": "2026-12-07",
+    "breakout_price": 2.21,
+    "breakout_volume": 112000.0,
+    "prev_candle_volume": 16600.0,
+    "vol_avg120": 638202.5,
+    "vol_ratio120": 0.175,
+    "vol_window_start": 117,
+    "swing_high_bar": 247,
+    "swing_high_price": 6.25,
+    "swing_low_bar": 248,
+    "swing_low_price": 4.31,
+    "low_candle_volume": 92800.0,
+    "up_steps": [
+     98950.0,
+     102050.0,
+     289900.0,
+     460350.0
+    ],
+    "down_steps": [],
+    "up_steps_ok": false,
+    "down_steps_ok": false,
+    "trigger_vol_plus": false,
+    "trigger_hammer": false,
+    "retest_start_bar": 247,
+    "retest_end_bar": 248,
+    "interval": "1d",
+    "correlation": [
+     {
+      "segment": "breakout",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "up",
+      "reading": "bullish",
+      "line": "ווליום פריצה 112,000 מעל הנר הקודם 16,600"
+     },
+     {
+      "segment": "rise",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "down",
+      "reading": "bearish",
+      "line": "עלית קונים דועכת מהפריצה - פריצה חלשה"
+     },
+     {
+      "segment": "breakout",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "none",
+      "reading": "neutral",
+      "line": "הפריצה היתה בגאפ למעלה - רוב הגאפים נסגרים מתישהו (דגל אזהרה)"
+     },
+     {
+      "segment": "retest",
+      "price_dir": "down",
+      "side": "sellers",
+      "vol_trend": "none",
+      "reading": "neutral",
+      "line": "הירידה עוד לא הגיעה לאזור - ממתין לבדיקת תמיכה"
+     }
+    ]
+   }
+  }
+ ]
 }
