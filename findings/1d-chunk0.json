@@ -2,13 +2,13 @@
  "interval": "1d",
  "period": "1y",
  "universe": "all_us",
- "run_id": "51711105605",
+ "run_id": "51884060527",
  "chunk_index": 0,
  "chunks": 4,
- "generated_at": "2026-12-25T02:46:25Z",
+ "generated_at": "2026-12-26T02:31:48Z",
  "scanned": 1714,
  "missing": 8,
- "elapsed_seconds": 309.1,
+ "elapsed_seconds": 144.6,
  "findings": [
   {
    "symbol": "REED",
