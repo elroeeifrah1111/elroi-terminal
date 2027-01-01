@@ -2,12 +2,84 @@
  "interval": "1mo",
  "period": "20y",
  "universe": "all_us",
- "run_id": "46807636902",
+ "run_id": "53160167680",
  "chunk_index": 2,
  "chunks": 4,
- "generated_at": "2026-12-02T04:12:15Z",
- "scanned": 1721,
- "missing": 8,
- "elapsed_seconds": 228.7,
- "findings": []
+ "generated_at": "2027-01-01T15:42:57Z",
+ "scanned": 1716,
+ "missing": 6,
+ "elapsed_seconds": 140.7,
+ "findings": [
+  {
+   "symbol": "GRBK",
+   "price": 46.46,
+   "change_pct": -21.17,
+   "signal": true,
+   "score": 2.5,
+   "note": "פריצת בסיס בבדיקת תמיכה",
+   "error": "",
+   "details": {
+    "category": "retest",
+    "quality": "weak",
+    "gap_up": false,
+    "zone_low": 8.5739,
+    "zone_high": 18.7161,
+    "zone_break_bar": 46,
+    "breakout_bar": 160,
+    "breakout_date": "2020-11-01",
+    "breakout_price": 21.77,
+    "breakout_volume": 10010100.0,
+    "prev_candle_volume": 7098000.0,
+    "vol_avg120": 4444667.33,
+    "vol_ratio120": 2.252,
+    "vol_window_start": 40,
+    "swing_high_bar": 160,
+    "swing_high_price": 25.05,
+    "swing_low_bar": 179,
+    "swing_low_price": 16.8,
+    "low_candle_volume": 11157500.0,
+    "up_steps": [
+     15898116.67,
+     11468900.0,
+     8166350.0,
+     7805033.33,
+     8764233.33
+    ],
+    "down_steps": [],
+    "up_steps_ok": false,
+    "down_steps_ok": false,
+    "trigger_vol_plus": false,
+    "trigger_hammer": false,
+    "retest_start_bar": 160,
+    "retest_end_bar": 179,
+    "interval": "1mo",
+    "correlation": [
+     {
+      "segment": "breakout",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "up",
+      "reading": "bullish",
+      "line": "ווליום פריצה 10,010,100 מעל הנר הקודם 7,098,000"
+     },
+     {
+      "segment": "rise",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "down",
+      "reading": "bearish",
+      "line": "עלית קונים דועכת מהפריצה - פריצה חלשה"
+     },
+     {
+      "segment": "retest",
+      "price_dir": "down",
+      "side": "sellers",
+      "vol_trend": "up",
+      "reading": "bearish",
+      "line": "צ'אנק בדיקה: ווליום מוכרים לא דועך"
+     }
+    ]
+   }
+  }
+ ]
 }

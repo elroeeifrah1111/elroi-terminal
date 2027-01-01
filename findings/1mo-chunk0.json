@@ -2,12 +2,144 @@
  "interval": "1mo",
  "period": "20y",
  "universe": "all_us",
- "run_id": "46807636902",
+ "run_id": "53160167680",
  "chunk_index": 0,
  "chunks": 4,
- "generated_at": "2026-12-02T04:11:41Z",
- "scanned": 1722,
- "missing": 7,
- "elapsed_seconds": 192.8,
- "findings": []
+ "generated_at": "2027-01-01T15:42:58Z",
+ "scanned": 1714,
+ "missing": 8,
+ "elapsed_seconds": 143.8,
+ "findings": [
+  {
+   "symbol": "TGB",
+   "price": 7.19,
+   "change_pct": 15.59,
+   "signal": true,
+   "score": 2.5,
+   "note": "פריצת בסיס בבדיקת תמיכה",
+   "error": "",
+   "details": {
+    "category": "retest",
+    "quality": "weak",
+    "gap_up": false,
+    "zone_low": 1.5291,
+    "zone_high": 2.0259,
+    "zone_break_bar": 93,
+    "breakout_bar": 206,
+    "breakout_date": "2024-03-01",
+    "breakout_price": 2.17,
+    "breakout_volume": 56407100.0,
+    "prev_candle_volume": 18407500.0,
+    "vol_avg120": 19665327.5,
+    "vol_ratio120": 2.868,
+    "vol_window_start": 86,
+    "swing_high_bar": 208,
+    "swing_high_price": 3.15,
+    "swing_low_bar": 219,
+    "swing_low_price": 1.67,
+    "low_candle_volume": 363325700.0,
+    "up_steps": [
+     69697125.0,
+     213197950.0,
+     153422025.0,
+     143817050.0,
+     105748133.33
+    ],
+    "down_steps": [],
+    "up_steps_ok": false,
+    "down_steps_ok": false,
+    "trigger_vol_plus": false,
+    "trigger_hammer": false,
+    "retest_start_bar": 208,
+    "retest_end_bar": 219,
+    "interval": "1mo",
+    "correlation": [
+     {
+      "segment": "breakout",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "up",
+      "reading": "bullish",
+      "line": "ווליום פריצה 56,407,100 מעל הנר הקודם 18,407,500"
+     },
+     {
+      "segment": "rise",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "down",
+      "reading": "bearish",
+      "line": "עלית קונים דועכת מהפריצה - פריצה חלשה"
+     },
+     {
+      "segment": "retest",
+      "price_dir": "down",
+      "side": "sellers",
+      "vol_trend": "up",
+      "reading": "bearish",
+      "line": "צ'אנק בדיקה: ווליום מוכרים לא דועך"
+     }
+    ]
+   }
+  },
+  {
+   "symbol": "DHT",
+   "price": 25.51,
+   "change_pct": 14.86,
+   "signal": true,
+   "score": 1.8,
+   "note": "פריצה חלשה",
+   "error": "",
+   "details": {
+    "category": "weak",
+    "quality": "weak",
+    "gap_up": false,
+    "zone_low": 7.4697,
+    "zone_high": 11.5703,
+    "zone_break_bar": 56,
+    "breakout_bar": 228,
+    "breakout_date": "2026-01-01",
+    "breakout_price": 11.8,
+    "breakout_volume": 51823800.0,
+    "prev_candle_volume": 32439100.0,
+    "vol_avg120": 42847685.83,
+    "vol_ratio120": 1.209,
+    "vol_window_start": 108,
+    "swing_high_bar": 239,
+    "swing_high_price": 26.0,
+    "up_steps": [
+     65546250.0,
+     76282900.0,
+     65132450.0,
+     99988800.0,
+     83997227.0
+    ],
+    "down_steps": [],
+    "up_steps_ok": false,
+    "down_steps_ok": false,
+    "trigger_vol_plus": false,
+    "trigger_hammer": false,
+    "retest_start_bar": 239,
+    "retest_end_bar": 228,
+    "interval": "1mo",
+    "correlation": [
+     {
+      "segment": "breakout",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "up",
+      "reading": "bullish",
+      "line": "ווליום פריצה 51,823,800 מעל הנר הקודם 32,439,100"
+     },
+     {
+      "segment": "rise",
+      "price_dir": "up",
+      "side": "buyers",
+      "vol_trend": "down",
+      "reading": "bearish",
+      "line": "עלית קונים דועכת מהפריצה - פריצה חלשה"
+     }
+    ]
+   }
+  }
+ ]
 }
